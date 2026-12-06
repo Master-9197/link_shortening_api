@@ -62,3 +62,33 @@ class LinkShorteningService:
                     )
         # cache hit or after fetching from database
         return cache
+
+    @classmethod
+    async def delete_link(cls, hash: str, user_id: int):
+        async with new_session() as session:
+            result = await session.execute(
+                select(Links).filter_by(hash=hash, uid=user_id)
+            )
+            link = result.scalar_one_or_none()
+            if not link:
+                raise HTTPException(
+                    status_code=404, detail="This short url not found"
+                )
+            await session.delete(link)
+            await session.commit()
+
+    @classmethod
+    async def get_user_links(cls, user_id: int):
+        async with new_session() as session:
+            result = await session.execute(
+                select(Links.id, Links.url, Links.hash).filter_by(uid=user_id)
+            )
+            return [
+                {
+                    "id": id,
+                    "url": url,
+                    "hash": hash,
+                    "short_url": f"{settings.PUBLIC_BASE_URL}/{hash}",
+                }
+                for id, url, hash in result.all()
+            ]
