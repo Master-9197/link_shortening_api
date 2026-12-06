@@ -63,8 +63,10 @@ uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 
 ### Авторизация
 
-- **POST /api/register** - регистрация нового пользователя
-- **GET /api/login** - авторизация пользователя (возвращает JWT токен в cookies)
+- **POST /api/register** — регистрация. Поля JSON: `login`, `password`, `username`.
+- **POST /api/login** — вход. Поля JSON: `login`, `password`. Возвращает JWT в cookie.
+
+Отправляйте данные в теле запроса с `Content-Type: application/json`.
 
 ### Сокращение ссылок
 

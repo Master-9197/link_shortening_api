@@ -1,11 +1,11 @@
-from contextlib import asynccontextmanager
-from fastapi import FastAPI
 import logging
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI
 
 from app.api.authorization import router as auth_router
 from app.api.links import router as links_router
-from app.db.database import create_tables, run_redis
-
+from app.db.database import run_redis
 
 format_logging = "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
 logger = logging.getLogger(__name__)
@@ -14,7 +14,6 @@ logging.basicConfig(level=logging.INFO, format=format_logging)
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    await create_tables()
     await run_redis()
     logger.info("Database reloaded!")
     yield

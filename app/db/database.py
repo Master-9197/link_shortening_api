@@ -1,9 +1,10 @@
-from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker, AsyncSession
-from app.models.tables import Base
-from app.db.config import settings
-import redis.asyncio as redis
 import logging
 
+import redis.asyncio as redis
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
+
+from app.db.config import settings
+from app.models.tables import Base
 
 logger = logging.getLogger(__name__)
 
@@ -29,7 +30,6 @@ async def delete_tables():
 async def run_redis():
     try:
         await redis_client.ping()
-        await redis_client.flushall()
         logger.info("Connection to Redis is successful")
     except redis.ConnectionError as e:
         logger.error(f"Error connection to Redis! Error: {e}")

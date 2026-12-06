@@ -1,23 +1,25 @@
-version: "3.9"
-
 services:
   postgres:
     image: postgres:16 
     container_name: postgres
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: 1234
-      POSTGRES_DB: postgres
+      POSTGRES_PASSWORD: "${DB_PASS:?Укажи DB_PASS в .env}"
+      POSTGRES_DB: link_shortening_service
     ports:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "link_shortening_service"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
 
   redis:
     image: redis:latest
     container_name: redis
-    ports:
-      - "6379:6379"
+
 
   app:
     build: .
@@ -29,10 +31,16 @@ services:
       DB_PORT: 5432
       DB_NAME: link_shortening_service
       DB_USER: postgres
-      DB_PASSWORD: 1234
+      DB_PASS: "${DB_PASS:?Укажи DB_PASS в .env}"
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      JWT_SECRET_KEY: "${JWT_SECRET_KEY:?Укажи JWT_SECRET_KEY в .env}"
+      PUBLIC_BASE_URL: "${PUBLIC_BASE_URL:-http://localhost:8000}"
     depends_on:
-      - postgres
-      - redis
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
 
   adminer:
     image: adminer

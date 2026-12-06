@@ -1,5 +1,5 @@
-from fastapi import HTTPException, Request, status
 import jwt
+from fastapi import HTTPException, Request, status
 
 from app.services.auth import config
 

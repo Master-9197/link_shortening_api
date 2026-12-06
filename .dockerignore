@@ -1,6 +1,5 @@
-__pycache__
-.vscode
-venv
-.gitignore
-test.py
-
+.venv/
+.git/
+.ruff_cache/
+**/__pycache__/
+.env

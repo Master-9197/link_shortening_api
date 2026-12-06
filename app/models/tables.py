@@ -1,5 +1,5 @@
-from sqlalchemy.orm import Mapped, mapped_column, DeclarativeBase, relationship
 from sqlalchemy import ForeignKey
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 
 class Base(DeclarativeBase):
@@ -15,7 +15,7 @@ class Links(Base):
     hash: Mapped[str] = mapped_column(unique=True)
 
     # Relationships:
-    user: Mapped["Users"] = relationship(back_populates="links", cascade="all, delete")
+    user: Mapped["Users"] = relationship(back_populates="links")
 
 
 class Users(Base):
@@ -27,4 +27,4 @@ class Users(Base):
     hashed_password: Mapped[str]
 
     # Relationships:
-    links: Mapped["Links"] = relationship(back_populates="user")
+    links: Mapped["Links"] = relationship(back_populates="user", cascade="all, delete-orphan")

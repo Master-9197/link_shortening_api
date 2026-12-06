@@ -1,3 +1,4 @@
+from pydantic import AnyHttpUrl
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -9,6 +10,8 @@ class Settings(BaseSettings):
     DB_PASS: str
     REDIS_HOST: str
     REDIS_PORT: str
+    PUBLIC_BASE_URL: AnyHttpUrl = AnyHttpUrl("http://localhost:8000")
+    JWT_SECRET_KEY: str
 
     @property
     def redis_url(self) -> str:
