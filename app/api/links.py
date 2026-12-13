@@ -1,9 +1,7 @@
 from fastapi import APIRouter, Depends, status
-from fastapi.encoders import jsonable_encoder
 from fastapi.responses import JSONResponse, RedirectResponse
 from pydantic import HttpUrl
 
-from app.models.tables import Links
 from app.schemas.links import LinkResponse, ShortLink
 from app.services.link_shortening import LinkShorteningService
 

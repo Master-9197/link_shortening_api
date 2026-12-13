@@ -6,7 +6,7 @@ from redis import RedisError
 from sqids import Sqids
 from sqlalchemy import select
 
-from app.db.config import settings
+from app.core.config import settings
 from app.db.database import new_session, redis_client
 from app.models.tables import Links
 

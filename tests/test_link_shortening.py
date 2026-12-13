@@ -6,7 +6,7 @@ import pytest
 from fastapi import HTTPException
 from redis.exceptions import ConnectionError as RedisConnectionError
 
-from app.db.config import settings
+from app.core.config import settings
 from app.services.link_shortening import LinkShorteningService, sqids
 
 

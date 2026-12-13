@@ -5,7 +5,7 @@ from fastapi.testclient import TestClient
 
 from app.api.dependecies import get_current_user
 from app.api.links import router
-from app.db.config import settings
+from app.core.config import settings
 from app.services.link_shortening import LinkShorteningService
 
 

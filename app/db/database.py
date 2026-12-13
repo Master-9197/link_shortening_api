@@ -3,7 +3,7 @@ import logging
 import redis.asyncio as redis
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
-from app.db.config import settings
+from app.core.config import settings
 from app.models.tables import Base
 
 logger = logging.getLogger(__name__)

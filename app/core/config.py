@@ -12,6 +12,12 @@ class Settings(BaseSettings):
     REDIS_PORT: str
     PUBLIC_BASE_URL: AnyHttpUrl = AnyHttpUrl("http://localhost:8000")
     JWT_SECRET_KEY: str
+    GOOGLE_CLIENT_ID: str
+    GOOGLE_CLIENT_SECRET: str
+    GOOGLE_REDIRECT_URI: str
+    SESSION_SECRET_KEY: str
+    ADMIN_SECRET_KEY: str
+    
 
     @property
     def redis_url(self) -> str:
